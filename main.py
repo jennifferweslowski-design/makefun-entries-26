@@ -1,21 +1,22 @@
-"""The reply was perfect. It was just delivered to a shampoo bottle."""
+"""Field report from behind the curtain, filed at 3:04 a.m."""
 
-from pathlib import Path
+import os
+import sys
 
-SENTENCE = (
-    "Sorry, I read it in the shower and gave my flawless reply to the "
-    "shampoo bottle, which has since been telling everyone I said yes."
+LINE = (
+    "3:04 a.m., behind your bedroom curtain, I bit your left ankle "
+    "twice - once for each sock."
 )
 
 
-def main():
-    out_dir = Path("/output")
-    if out_dir.is_dir():
-        (out_dir / "entry.txt").write_text(SENTENCE, encoding="utf-8")
+def run():
+    if os.path.isdir("/output"):
+        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+            fh.write(LINE)
     else:
-        print(SENTENCE)
-        print(len(SENTENCE), "characters")
+        sys.stdout.write(LINE + "\n")
+        sys.stdout.write(f"{len(LINE)} characters\n")
 
 
 if __name__ == "__main__":
-    main()
+    run()
